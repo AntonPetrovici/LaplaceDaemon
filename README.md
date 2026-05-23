@@ -1,196 +1,151 @@
 # 🧠 LaplaceDaemon
 
-**LaplaceDaemon** is a zero-budget experimental trading system that combines quantitative models and multi-agent AI reasoning to generate trading signals and execute decisions in simulated or paper trading environments.
+**LaplaceDaemon** is a zero-budget experimental trading system that combines quantitative models and multi-agent AI reasoning to generate trading signals and execute decisions in paper trading environments.
 
-The system is designed as a continuously running daemon that analyzes market data, produces structured signals, and uses a learned weighting system (neural optimization layer) to determine final trading actions.
+It operates as a continuously running daemon that processes market data, generates signals, and learns optimal weighting between different decision sources.
 
 ---
 
-# ⚙️ Core Idea
+# ⚙️ Core Concept
 
 The system is built on a hybrid decision architecture:
 
-### 1. Quantitative Models
-Traditional statistical and mathematical models generate structured market signals.
+## 📊 1. Quantitative Models
+Statistical trading signals based on market data.
 
 Examples:
 - Moving Averages
 - RSI (Relative Strength Index)
-- Volatility Breakout Models
 - Momentum Indicators
+- Volatility Breakout Models
 
 ---
 
-### 2. AI Trading Agents
-Multi-agent system (LLM-based) that provides contextual reasoning.
+## 🤖 2. AI Trading Agents
+Multi-agent reasoning layer (LLM-based) that interprets market context.
 
-Agents include:
-- 📊 Sentiment Agent (news / market sentiment)
-- 🧠 Risk Agent (drawdown / volatility evaluation)
-- 🐂 Bull Agent (positive scenario analysis)
-- 🐻 Bear Agent (negative scenario analysis)
+Agents:
+- Sentiment Agent (news & sentiment)
+- Risk Agent (volatility & drawdown awareness)
+- Bull Agent (positive scenarios)
+- Bear Agent (negative scenarios)
 
-Agents do NOT trade directly — they produce structured reasoning signals.
+👉 Agents do NOT trade — they generate structured signals.
 
 ---
 
-### 3. Neural Weighting Layer (Core Innovation)
+## 🧠 3. Neural Weighting Layer (Core Idea)
 
-A neural optimization layer learns how to combine signals from:
+The system learns how to combine signals:
 
-- Quantitative models
-- AI agents
-
-Instead of hard rules, the system learns optimal weights:
+```text
 final_score =
-w1 * quant_signal +
-w2 * agent_signal +
-w3 * risk_signal
+    w1 * quant_signal +
+    w2 * agent_signal +
+    w3 * risk_signal
+````
 
 These weights are optimized using:
-- backtesting results
-- performance metrics (PnL, Sharpe ratio, drawdown)
 
-Over time, the system adapts and improves signal interpretation.
+* backtesting results
+* PnL
+* Sharpe ratio
+* drawdown
 
----
-
-### 4. Decision Engine
-
-The decision engine converts final scores into actions:
-
-- BUY
-- SELL
-- HOLD
-
-Based on dynamic thresholds learned from optimization.
+👉 Goal: adaptive signal fusion instead of fixed rules.
 
 ---
 
-### 5. Execution Layer
+## 🎯 4. Decision Engine
+
+Converts `final_score` into actions:
+
+* BUY
+* SELL
+* HOLD
+
+---
+
+## 💹 5. Execution Layer
 
 Orders are executed via paper trading broker API.
 
 ---
 
-# 📡 Market Data Sources
+# 📡 Market Data
 
-The system uses free-tier APIs only:
-
-### Primary Broker + Data Provider:
-- 🟢 Alpaca Markets (Paper Trading)
-https://alpaca.markets
-
+* Alpaca Markets (Paper Trading + Market Data)
 
 Provides:
-- real-time stock prices
-- historical OHLCV data
-- paper trading execution
-- portfolio tracking
+
+* real-time stock prices
+* historical OHLCV
+* portfolio tracking
+* simulated execution
 
 ---
 
 # 🧰 Tech Stack
 
-## Core Language
-- Python 3.10+
+## Core
 
----
+* Python 3.10+
+* asyncio
 
-## Data & Analysis
-- pandas
-- numpy
+## Data / Quant
 
----
-
-## Quant Models
-- ta (technical analysis library)
-- scipy (statistics)
-- vectorbt (optional backtesting engine)
-
----
+* pandas
+* numpy
+* scipy
+* ta
+* vectorbt (optional backtesting)
 
 ## AI Agents
-- OpenAI / Anthropic APIs (optional)
-- OR local models via Ollama (free alternative)
 
-Optional local AI stack:
-- llama.cpp
-- ollama
+* OpenAI / Anthropic APIs (optional)
+* Ollama (local models, zero-cost alternative)
 
----
+## Optimization
 
-## Optimization Layer
-- optuna (Bayesian optimization)
-- numpy (custom evolution strategies)
+* optuna (Bayesian optimization)
+* custom evolutionary search
 
----
+## Infrastructure
 
-## Backend / Infrastructure
-- FastAPI (API layer)
-- asyncio (async execution engine)
+* FastAPI (API layer)
+* SQLite (default storage)
 
----
+## Visualization
 
-## Storage
-- SQLite (default, zero-budget)
-- optional: PostgreSQL (future scaling)
+* streamlit (optional dashboard)
+* matplotlib
 
 ---
 
-## Visualization (optional)
-- streamlit (dashboard)
-- matplotlib (charts)
+# 🏗 System Architecture
 
----
-
-# 🧠 System Architecture
-
+```text
 Market Data (Alpaca)
-↓
-Feature Engineering Layer
-↓
-┌──────────────────────────────┐
-│ Quant Models │
-│ AI Agents │
-└──────────────┬───────────────┘
-↓
+        ↓
+Feature Engineering
+        ↓
+┌──────────────────────┐
+│ Quant Models         │
+│ AI Agents           │
+└──────────┬───────────┘
+           ↓
 Neural Weighting Layer
-(Optimized Parameters)
-↓
+           ↓
 Decision Engine
-↓
+           ↓
 Paper Trading Execution
-↓
-Portfolio Tracking DB
-
-
----
-
-# 📊 Performance Tracking
-
-The system logs:
-
-### Portfolio metrics:
-- total equity
-- cash balance
-- open positions
-- unrealized PnL
-
-### Strategy metrics:
-- win rate
-- Sharpe ratio
-- max drawdown
-- return over time
-
-Stored in:
-- SQLite database (`/data/laplace.db`)
+           ↓
+SQLite Portfolio Tracking
+```
 
 ---
 
 # 🔁 Execution Loop
-
-The daemon runs continuously:
 
 ```python
 while True:
@@ -212,57 +167,91 @@ while True:
     log_state()
 
     sleep(60)
+```
 
-💰 Budget Constraint
+---
 
-This project is designed for zero-cost operation:
+# 📊 Performance Tracking
 
-Free components:
-Alpaca Paper Trading API (free tier)
-Local AI models (Ollama)
-Open-source quant libraries
-SQLite database
-Free VPS (optional future upgrade)
+Stored locally in SQLite (`/data/laplace.db`):
 
-No paid infrastructure is required at MVP stage.
+### Portfolio Metrics
 
-🚀 Development Roadmap
-Phase 1 — Core Engine
-Alpaca connection
-data ingestion
-basic quant signals
-Phase 2 — AI Agents
-sentiment agent
-risk agent
-structured output format
-Phase 3 — Decision System
-weighted scoring model
-rule-based execution
-Phase 4 — Optimization Layer
-Optuna tuning
-parameter search
-performance evaluation
-Phase 5 — Neural Weight Learning
-learned weighting of signals
-adaptive strategy selection
-⚠️ Disclaimer
+* equity curve
+* cash balance
+* positions
+* unrealized PnL
+
+### Strategy Metrics
+
+* win rate
+* Sharpe ratio
+* max drawdown
+* total return
+
+---
+
+# 💰 Budget Constraint
+
+Designed for **zero-cost operation**:
+
+* Alpaca Paper Trading (free)
+* Local LLMs (Ollama)
+* Open-source quant libraries
+* SQLite database
+* Optional free VPS
+
+---
+
+# 🚀 Roadmap
+
+## Phase 1 — Core Engine
+
+* Market data ingestion
+* Basic quant signals
+* Paper trading execution
+
+## Phase 2 — AI Agents
+
+* sentiment / risk / reasoning agents
+* structured outputs
+
+## Phase 3 — Decision System
+
+* weighted scoring engine
+* rule-based execution
+
+## Phase 4 — Optimization Layer
+
+* Optuna parameter search
+* backtest evaluation
+
+## Phase 5 — Neural Weight Learning
+
+* adaptive signal weighting
+* learned strategy fusion
+
+---
+
+# ⚠️ Disclaimer
 
 This project is for:
 
-research
-education
-experimentation
+* research
+* education
+* experimentation
 
-It is NOT financial advice and does not guarantee profits.
+Not financial advice. No guaranteed returns.
 
-🧠 Vision
+---
 
-LaplaceDaemon is an attempt to model financial decision-making as a hybrid system of:
+# 🧠 Vision
 
-deterministic quant signals
-probabilistic AI reasoning
-learned weighting optimization
+LaplaceDaemon explores financial decision-making as a hybrid system of:
 
-with the goal of approximating structured decision-making under market uncertainty.
+* deterministic quant signals
+* probabilistic AI reasoning
+* learned optimization of decision weights
 
+aiming to approximate structured decision-making under market uncertainty.
 
