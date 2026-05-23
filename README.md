@@ -5,6 +5,9 @@
 It operates as a continuously running daemon that processes market data, generates signals, and learns optimal weighting between different decision sources.
 
 ---
+![LaplaceDaemon Scheme](src\Gemini_Generated_Image_3ez53n3ez53n3ez5.png)
+---
+
 
 # ⚙️ Core Concept
 
