@@ -2,9 +2,13 @@ import logging
 from datetime import datetime, timezone
 from typing import Optional
 
+import sys
+
 import pandas as pd
 
-from operator.client import BinanceClient
+sys.path.append("F:\\Trading PipeLine\\scripts")
+
+from binance_operator.client import BinanceClient
 
 
 # Logging
